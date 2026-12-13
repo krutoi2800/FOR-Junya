@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111832"><title>Сеня и Жуня • Всё началось со звёзд</title>
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="evening.css">
+</head><body>
+<canvas id="scene"></canvas>
+<section id="title" hidden>
+<button id="sound" aria-label="Звук"></button>
+<div class="opening"><header><div class="location">БРЯНСК <i></i> 2027</div><h1>Сеня и Жуня</h1>
+<div class="subtitle">Всё началось со звёзд</div></header>
+<div id="start"></div></div>
+</section>
+<section id="hud" hidden>
+<div id="bar"><button id="date"></button><button id="book" aria-label="Альбом"></button><button id="menu" aria-label="Пауза"></button></div>
+<button id="city" class="night">Брянск</button><button id="more" class="night">Рядом</button><button id="goal"></button>
+<div id="stick"><i></i></div><button id="use"></button>
+</section>
+<section id="cinema" hidden><div id="screen"></div><div id="words"></div><button id="stop">Пауза</button></section>
+<section id="solitude" hidden>
+  <div id="benchLine"></div>
+  <div id="benchControls">
+    <div id="benchTitle"></div>
+    <progress id="benchBar" max="1" value="0" aria-label="Воспроизведение песни"></progress>
+    <div class="benchActions">
+      <button id="benchMute" class="night" aria-label="Звук песни"></button>
+      <button id="benchPlay" class="night">Пауза</button>
+      <button id="benchNext" class="primary">Дальше</button>
+    </div>
+  </div>
+</section>
+<div id="layer" hidden></div><aside id="toast" hidden></aside>
+<script>
+const files = ['story','save','art','world','maps','media','ui','details','postcards','events','solitude','ambience','interiors','bryansk-map','bryansk','lights','gifts','finish','curls','physics','memories','nightfall','movie','actors','skyline','atmosphere','anniversary','station','game'];
+function loadNext(attempt=0) {
+  if (!files.length) return;
+  const tag = document.createElement('script');
+  tag.src = './' + files[0] + '.js';
+  tag.onload = () => { files.shift(); loadNext() };
+  tag.onerror = () => {
+    tag.remove();
+    if (attempt < 2) return setTimeout(() => loadNext(attempt + 1), 300);
+    const msg = document.getElementById('toast');
+    msg.textContent = 'Не удалось открыть ' + files[0] + '.js. Проверь, что игра распакована целиком, и обнови страницу.';
+    msg.hidden = false;
+  };
+  document.body.append(tag);
+}
+loadNext();
+</script>
+</body></html>
+
+
+

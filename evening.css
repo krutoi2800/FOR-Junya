@@ -1,0 +1,81 @@
+@font-face{font-family:Desna;src:url("./desna.ttf") format("truetype");font-style:normal;font-weight:400 800;font-display:swap}
+:root{--pixel:Desna,"Trebuchet MS",sans-serif;--moon:#fff3dc;--sky:#100d18;--star:#ffcf61;--mint:#8be3c2}
+body{background:#0d0a15}
+.opening{position:absolute;top:21%;left:max(6.7vw,var(--side));display:flex;flex-direction:column;align-items:flex-start;color:white;font:400 clamp(40px,min(7.5vw,13.2vh),146px)/1 var(--pixel);font-synthesis:none}
+.opening header{position:static;width:auto;text-align:left;filter:drop-shadow(0 3px 1px #0e0914)}
+.opening .location{font-size:.245em;display:flex;gap:.6em;align-items:center;color:var(--mint);letter-spacing:.085em;text-shadow:0 2px #090515}
+.location:before,.location i{display:inline-block;width:.44em;height:.44em;background:currentColor;content:""}
+.location i{width:.18em;height:.18em}
+.opening h1{font-size:1em;font-weight:400;color:#ffd46c;margin:.15em 0 .11em;letter-spacing:-.026em;line-height:1;text-shadow:0 -.023em #fff0aa,.046em .055em #8b4329,.07em .093em #120915,-.035em .068em #130b16,-.036em -.04em #180f1c,.046em -.04em #0e0a17;white-space:nowrap}
+.opening .subtitle{display:block;color:#fffbef;margin:0;font:400 .439em/1.17 var(--pixel);text-shadow:0 .09em #130914,.063em .063em #130914,-.042em -.042em #130914;letter-spacing:-.006em;white-space:nowrap}
+.opening .subtitle:before,.opening .subtitle:after{display:none}
+.opening #start{position:static;margin-top:.53em;transform:none;width:3.45em;min-width:176px;display:grid;grid-template-columns:100%;gap:12px}
+.opening #start button{position:relative;margin:0;width:100%;min-width:0;min-height:44px;background:#090811ef;color:var(--moon);border:0;border-radius:0;box-shadow:0 0 0 max(2px,.085em) currentColor,0 0 0 max(4px,.16em) #0b0913,0 7px 0 #120a18ad;text-align:left;justify-content:flex-start;font:400 max(20px,.36em)/1.05 var(--pixel);gap:.65em;padding:.43em .68em;white-space:nowrap}
+.opening #start button+button{font-size:max(17px,.275em);background:#100d19e0;color:#ffedc8}
+.opening #start button+button:before{content:'·';color:#ffcb60}
+#start button canvas{width:.86em!important;height:.86em}
+.opening #start button:hover,.opening #start button:focus-visible{color:#ffda80;background:#20192c;filter:none}
+#title #sound,#hud #bar button,#hud #more,#hud #city,#stop{border-radius:0;background:#0a0812e8;border:2px solid #f9ecdc;box-shadow:0 2px 0 1px #180f2099;color:#fff4db}
+#title #sound{top:max(var(--top),4vh);right:max(3.5vw,var(--side));background:#0c0914ad;border-color:#ffe6aa95}
+#hud button,#toast,#stop,.panel button,.panel h2,.panel h3,#benchLine,#words,#benchControls{font-family:var(--pixel);font-weight:400;font-synthesis:none}
+#hud #bar button{font-size:18px}#hud #city,#hud #more{font-size:18px}
+#date b{font-weight:400;color:var(--mint)}
+#hud #goal,#toast,#benchControls{color:var(--moon);background:#090710eb;border:2px solid #fff4e2;border-radius:0;box-shadow:0 0 0 2px #100c19;line-height:1.28;font-size:20px}
+#toast{font-size:19px;color:#ffe9bb;border-width:1px}
+#goal.primary{border-color:var(--star)!important;color:var(--star)!important}
+#hud #use{background:#0e0a17e6;border-color:var(--star);box-shadow:0 0 0 2px #1a1323}
+#stick{background:#130c1e63;border-color:#fffffea8}#stick i{background:#ffe5adcc;border-color:#281321cc}
+.panel:not(.nightFilm .panel){color:#fff3df;background:#0d0b16fa;border:2px solid #fbead9;box-shadow:0 0 0 3px #100c1b,0 10px 24px #06041470;border-radius:0}
+.panel h2,.panel h3{color:#ffd26e;font-size:clamp(23px,4.6vh,36px);text-shadow:0 2px #823f30}
+.panel .small,.panel small,.panel .sourceInfo{color:#d8bdb0}
+.panel button,.benchActions button{background:#171421;border-radius:0;border:2px solid #998691;box-shadow:none;color:#fff6e5;font-size:19px}
+.panel button:not(.primary):not(.night){background:#1b1728}
+.panel button.primary,#benchNext.primary{background:#ffd277;color:#211523;border-color:#ffe0a2;box-shadow:inset 0 -3px #d98d49}
+.panel button:hover{border-color:#ffdf8c}
+#layer.dialog{padding:var(--top) 3vw max(var(--bot),4vh)}
+#layer.dialog .panel{width:min(94vw,940px);border:2px solid #fff2dd;background:#090810ed;padding:12px 20px;align-items:center;gap:22px;min-height:118px}
+.dialog .speech{font:400 clamp(21px,3.55vmin,30px)/1.3 var(--pixel);font-synthesis:none}
+.dialog strong{color:var(--star);font-weight:400}
+.dialog .line{min-height:2.4em}
+.dialog .speech{flex:1}.dialog .panel canvas{margin:0}.dialog canvas{border:1px solid #765655;border-radius:0;width:90px!important}
+.dialog .next{color:var(--star);font-size:24px}
+#layer.proposal{align-items:start;padding-top:max(var(--top),5.5vh)}
+#layer.proposal .panel{width:min(94vw,1100px);background:#080710f5}
+#messages{color:#211824}
+#messages small{color:#7a4752}
+.panel .board button{border:1px solid #392e4a;padding:0;min-width:0;min-height:0}
+.panel .board button.selected{outline:3px solid #ef5037;z-index:1}
+#benchLine{text-shadow:2px 2px #150f24,0 1px 5px #090710}
+.panel .frame{border-radius:0;background:#f7d8ac}
+#benchControls{font-size:18px}#benchTitle{font-weight:400;font-size:19px}
+#benchLine,#words{font-weight:400;text-shadow:2px 2px 0 #100b1790,0 2px 5px #090710}
+#benchLine{font-size:clamp(20px,4.2vmin,37px)}
+@media(max-aspect-ratio:1/1){
+ .opening{top:12%;left:7%;font-size:14.5vw}
+ .opening .location{font-size:max(15px,.28em)}
+ .opening #start{margin-top:.62em;gap:11px;width:3.89em}
+ .opening #start button{font-size:max(21px,.42em)}
+ .opening #start button+button{font-size:max(18px,.34em)}
+}
+@media(max-width:650px){
+ #hud #bar button,#hud #city,#hud #more{font-size:15px}
+ #hud #goal,#toast{font-size:17px}
+ .panel button,.benchActions button{font-size:17px}
+ #layer.dialog .panel{gap:10px;padding:10px;min-height:112px}
+ .dialog .speech{font-size:19px}.dialog canvas{width:63px!important}
+ .dialog .line{min-height:3em}
+ #layer.proposal{padding-top:var(--top)}
+}
+@media(max-height:500px){
+ .opening{top:13%;font-size:min(7.4vw,14vh)}
+ .opening .location{font-size:max(12px,.27em)}
+ .opening #start{gap:9px;margin-top:.39em}
+ .opening #start button,.opening #start button+button{min-height:34px;padding:.3em .6em;font-size:max(16px,.34em)}
+ #layer.dialog{padding:var(--top) var(--side)}
+ #layer.dialog .panel{min-height:72px;gap:14px;padding:7px 13px}
+ .dialog canvas{width:56px!important}.dialog .line{min-height:1.6em}.dialog .speech{font-size:18px}
+ #benchLine{font-size:17px}#benchTitle{font-size:16px}
+ .panel button,.benchActions button{min-height:35px;font-size:16px}
+}
+@media(max-height:610px) and (max-aspect-ratio:1/1){.opening{top:7%;font-size:min(13.5vw,10vh)}.opening #start button{min-height:36px}}
+#layer canvas.present {display:block;margin:8px auto;width:min(392px,73vw,58vh)!important;max-width:100%;height:auto!important;object-fit:contain;image-rendering:pixelated;box-shadow:0 0 0 2px #c49162}
